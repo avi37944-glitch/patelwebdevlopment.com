@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>patelwebdevelopment.com</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <style>
+    :root {
+      --primary: #0284c7;
+      --primary-dark: #0369a1;
+      --bg: #ffffff;
+      --surface: #f8fafc;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --hero-bg: #0b1120;
+      --neon: #38bdf8;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Poppins', sans-serif; }
+    body { background: var(--bg); color: var(--text); min-height: 100vh; display: flex; flex-direction: column; overflow-x: hidden; }
+
+    header {
+      position: sticky; top: 0; z-index: 1000;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 14px 6%; background: rgba(255, 255, 255, 0.96);
+      border-bottom: 1px solid var(--border); backdrop-filter: blur(8px);
+    }
+    .logo { color: var(--text); text-decoration: none; font-weight: 700; font-size: clamp(1rem, 2.2vw, 1.25rem); }
+    .logo span { color: var(--primary); }
+
+    nav { display: flex; gap: 22px; }
+    nav a { color: var(--muted); text-decoration: none; font-weight: 500; font-size: 0.95rem; cursor: pointer; }
+    nav a.active, nav a:hover { color: var(--primary); }
+
+    .menu-btn { display: none; background: none; border: none; color: var(--text); font-size: 1.4rem; cursor: pointer; }
+
+    main { flex: 1; }
+    section.page { display: none; padding: 48px 6% 56px; }
+    section.page.active { display: block; }
+
+    /* Hero section ONLY gets coding background */
+    #home.page.active { padding: 36px 6% 48px; }
+    .hero-box {
+      position: relative;
+      max-width: 1120px;
+      margin: 0 auto;
+      min-height: 430px;
+      border-radius: 20px;
+      overflow: hidden;
+      background: var(--hero-bg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 56px 28px;
+      box-shadow: 0 14px 36px rgba(15, 23, 42, 0.14);
+    }
+    #codeCanvas { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0.35; z-index: 1; }
+    .hero-overlay { position: relative; z-index: 2; max-width: 720px; }
+    .hero-overlay h1 {
+      font-size: clamp(1.75rem, 4vw, 2.75rem);
+      line-height: 1.22;
+      color: #ffffff;
+      margin-bottom: 14px;
+    }
+    .hero-overlay h1 span { color: var(--neon); }
+    .hero-overlay p { color: #cbd5e1; font-size: clamp(0.95rem, 1.6vw, 1.08rem); margin-bottom: 24px; line-height: 1.65; }
+
+    .btns { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+    .btn {
+      padding: 11px 24px; border-radius: 10px; border: none; cursor: pointer; font-weight: 600; font-size: 0.94rem;
+      background: var(--primary); color: #ffffff; text-decoration: none; transition: 0.2s;
+    }
+    .btn:hover { background: var(--primary-dark); }
+    .btn-light { background: rgba(255, 255, 255, 0.12); color: #ffffff; border: 1px solid rgba(255, 255, 255, 0.35); }
+    .btn-light:hover { background: rgba(255, 255, 255, 0.2); }
+
+    .home-strip {
+      max-width: 1120px;
+      margin: 28px auto 0;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 16px;
+    }
+    .mini-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+    }
+    .mini-card h3 { font-size: 1.05rem; margin-bottom: 6px; color: var(--text); }
+    .mini-card p { font-size: 0.9rem; color: var(--muted); line-height: 1.55; }
+
+    h2.title { text-align: center; font-size: clamp(1.5rem, 3vw, 2.05rem); margin-bottom: 28px; color: var(--text); }
+    h2.title span { color: var(--primary); }
+
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; max-width: 1120px; margin: 0 auto; }
+    .card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+      padding: 24px 20px; text-align: left; transition: 0.25s;
+    }
+    .card:hover { border-color: var(--primary); transform: translateY(-3px); }
+    .card i { font-size: 1.6rem; color: var(--primary); margin-bottom: 12px; }
+    .card h3 { font-size: 1.12rem; margin-bottom: 8px; color: var(--text); }
+    .card p { color: var(--muted); font-size: 0.92rem; line-height: 1.6; }
+
+    .box {
+      max-width: 1020px; margin: 0 auto; background: var(--surface);
+      border: 1px solid var(--border); border-radius: 16px; padding: 28px; line-height: 1.75;
+    }
+    .process-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 14px; margin-top: 22px;
+    }
+    .step {
+      background: #ffffff; border: 1px solid var(--border); border-radius: 12px; padding: 16px;
+    }
+    .step .num {
+      display: inline-block; font-size: 0.8rem; font-weight: 700; color: var(--primary);
+      background: #e0f2fe; padding: 3px 9px; border-radius: 999px; margin-bottom: 8px;
+    }
+    .step h4 { font-size: 1rem; color: var(--text); margin-bottom: 5px; }
+    .step p { font-size: 0.88rem; color: var(--muted); line-height: 1.5; }
+
+    .contact-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 24px; max-width: 1020px; margin: 0 auto; }
+    .contact-grid label { display: block; margin-bottom: 5px; font-size: 0.88rem; font-weight: 500; color: var(--text); }
+    .contact-grid input, .contact-grid select, .contact-grid textarea {
+      width: 100%; padding: 11px 13px; margin-bottom: 13px; border-radius: 9px;
+      border: 1px solid #cbd5e1; background: #ffffff; color: var(--text); font-size: 0.92rem; outline: none;
+    }
+    .contact-grid input:focus, .contact-grid select:focus, .contact-grid textarea:focus { border-color: var(--primary); }
+    .contact-info p { margin-bottom: 12px; color: var(--muted); }
+    .contact-info a { color: var(--text); text-decoration: none; font-weight: 500; }
+    .contact-info a:hover { color: var(--primary); }
+
+    .wa {
+      position: fixed; right: 20px; bottom: 20px; z-index: 1001;
+      width: 52px; height: 52px; border-radius: 50%; background: #22c55e; color: #ffffff;
+      display: flex; align-items: center; justify-content: center; font-size: 1.65rem; text-decoration: none;
+      box-shadow: 0 8px 20px rgba(34, 197, 94, 0.35);
+    }
+
+    footer {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      padding: 36px 6% 18px;
+      color: var(--muted);
+    }
+    .footer-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 24px; max-width: 1120px; margin: 0 auto 22px;
+    }
+    .footer-col h3 { color: var(--text); font-size: 1.02rem; margin-bottom: 10px; }
+    .footer-col p, .footer-col a { color: var(--muted); text-decoration: none; font-size: 0.9rem; line-height: 1.8; display: block; }
+    .footer-col a:hover { color: var(--primary); }
+    .social-links { display: flex; gap: 10px; margin-top: 10px; }
+    .social-links a {
+      width: 36px; height: 36px; border-radius: 50%;
+      display: inline-flex; align-items: center; justify-content: center;
+      background: #ffffff; border: 1px solid var(--border); color: var(--text); font-size: 0.95rem;
+    }
+    .social-links a:hover { background: var(--primary); color: #ffffff; border-color: var(--primary); }
+    .footer-bottom {
+      text-align: center; padding-top: 14px; border-top: 1px solid var(--border); font-size: 0.86rem;
+    }
+
+    @media (max-width: 768px) {
+      .menu-btn { display: block; }
+      nav {
+        display: none; position: fixed; top: 58px; left: 0; right: 0;
+        flex-direction: column; gap: 14px; padding: 18px 6%; background: #ffffff;
+        border-bottom: 1px solid var(--border);
+      }
+      nav.open { display: flex; }
+      .hero-box { min-height: 360px; padding: 42px 20px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <a href="#home" class="logo" onclick="go('home', event)">patelwebdevelopment<span>.com</span></a>
+    <button class="menu-btn" onclick="toggleNav()" aria-label="Menu"><i class="fas fa-bars"></i></button>
+    <nav id="nav">
+      <a href="#home" id="l-home" class="active" onclick="go('home', event)">Home</a>
+      <a href="#services" id="l-services" onclick="go('services', event)">Services</a>
+      <a href="#about" id="l-about" onclick="go('about', event)">About</a>
+      <a href="#contact" id="l-contact" onclick="go('contact', event)">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+    <section id="home" class="page active">
+      <div class="hero-box">
+        <canvas id="codeCanvas"></canvas>
+        <div class="hero-overlay">
+          <h1>Welcome to <span>Patel Web Development</span></h1>
+          <p>Clean, modern websites, e-commerce stores, SEO, hosting & domain, and Meta Ads tailored to bring real inquiries.</p>
+          <div class="btns">
+            <button class="btn" onclick="go('services')">Explore Services</button>
+            <button class="btn btn-light" onclick="go('contact')">Start Inquiry</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="home-strip">
+        <div class="mini-card">
+          <h3>Normal, Clean Layout</h3>
+          <p>Balanced spacing and readable typography on desktop and mobile.</p>
+        </div>
+        <div class="mini-card">
+          <h3>Clear Process</h3>
+          <p>Requirement call, clarification, build, review, and launch.</p>
+        </div>
+        <div class="mini-card">
+          <h3>Direct WhatsApp Leads</h3>
+          <p>Selected service details go straight to +91 9714819110.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="services" class="page">
+      <h2 class="title">Our <span>Services</span></h2>
+      <div class="grid">
+        <div class="card"><i class="fas fa-shopping-cart"></i><h3>E-Commerce Website</h3><p>Online store setup with cart, checkout flow, product catalog, and mobile responsiveness.</p></div>
+        <div class="card"><i class="fas fa-bullhorn"></i><h3>Digital Marketing</h3><p>Consistent social media presence, campaigns, and inquiry-focused messaging.</p></div>
+        <div class="card"><i class="fab fa-meta"></i><h3>Meta Ads</h3><p>Targeted Facebook and Instagram ad campaigns designed for business leads.</p></div>
+        <div class="card"><i class="fas fa-code"></i><h3>Build Website</h3><p>Custom business, service, and portfolio websites with fast load times.</p></div>
+        <div class="card"><i class="fas fa-search-dollar"></i><h3>SEO</h3><p>On-page structure, metadata, speed checks, and local search readiness.</p></div>
+        <div class="card"><i class="fas fa-server"></i><h3>Hosting & Domain</h3><p>Domain connection, SSL setup, deployment, and reliable ongoing support.</p></div>
+      </div>
+    </section>
+
+    <section id="about" class="page">
+      <h2 class="title">About <span>patelwebdevelopment.com</span></h2>
+      <div class="box">
+        <p>
+          <strong>patelwebdevelopment.com</strong> (by <strong>Patel Avi</strong>) focuses on practical, reliable web development and digital growth without unnecessary complexity. Every project starts with understanding your business goals clearly before writing production code.
+        </p>
+
+        <h3 style="margin-top: 22px; font-size: 1.12rem; color: var(--text);">How We Work</h3>
+        <div class="process-grid">
+          <div class="step">
+            <span class="num">Step 1</span>
+            <h4>Meeting & Brief</h4>
+            <p>Quick call or chat to understand your business, audience, and target service.</p>
+          </div>
+          <div class="step">
+            <span class="num">Step 2</span>
+            <h4>Clarification</h4>
+            <p>Confirming pages, features, timeline, and scope so there are no surprises.</p>
+          </div>
+          <div class="step">
+            <span class="num">Step 3</span>
+            <h4>Design & Build</h4>
+            <p>Developing responsive UI, inquiry forms, SEO basics, and integrations.</p>
+          </div>
+          <div class="step">
+            <span class="num">Step 4</span>
+            <h4>Launch & Support</h4>
+            <p>Domain/hosting setup, testing across devices, and post-launch assistance.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="page">
+      <h2 class="title">Contact <span>Us</span></h2>
+      <div class="contact-grid">
+        <div class="box contact-info">
+          <h3 style="margin-bottom: 14px; font-size: 1.12rem; color: var(--text);">Direct Details</h3>
+          <p><i class="fas fa-user"></i> <strong>Patel Avi</strong></p>
+          <p><i class="fas fa-phone-alt"></i> <a href="tel:+919714819110">+91 9714819110</a></p>
+          <p><i class="fas fa-envelope"></i> <a href="mailto:patelavi057@gmail.com">patelavi057@gmail.com</a></p>
+          <p><i class="fas fa-globe"></i> patelwebdevelopment.com</p>
+        </div>
+
+        <form class="box" onsubmit="sendWA(event)">
+          <h3 style="margin-bottom: 14px; font-size: 1.12rem; color: var(--text);">Inquiry Form</h3>
+
+          <label for="cname">Name</label>
+          <input id="cname" type="text" placeholder="Enter your name" required />
+
+          <label for="cphone">Phone Number</label>
+          <input id="cphone" type="tel" placeholder="+91 XXXXX XXXXX" required />
+
+          <label for="cemail">Gmail / Email</label>
+          <input id="cemail" type="email" placeholder="example@gmail.com" required />
+
+          <label for="cservice">Select Service</label>
+          <select id="cservice" required>
+            <option value="" disabled selected>Choose which service you need</option>
+            <option value="E-Commerce Website">E-Commerce Website</option>
+            <option value="Digital Marketing">Digital Marketing</option>
+            <option value="Meta Ads">Meta Ads</option>
+            <option value="Build Website">Build Website</option>
+            <option value="SEO">SEO</option>
+            <option value="Hosting & Domain">Hosting & Domain</option>
+          </select>
+
+          <label for="cmsg">Additional Details</label>
+          <textarea id="cmsg" rows="3" placeholder="Share meeting preference or project notes (optional)"></textarea>
+
+          <button class="btn" style="width: 100%;" type="submit">Send via WhatsApp</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-col">
+        <h3>patelwebdevelopment.com</h3>
+        <p><strong>Patel Avi</strong></p>
+        <p>Web Development, E-Commerce, SEO, Hosting & Meta Ads.</p>
+        <div class="social-links">
+          <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+          <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+          <a href="https://twitter.com" target="_blank" rel="noopener noreferrer" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h3>Quick Links</h3>
+        <a href="#home" onclick="go('home', event)">Home</a>
+        <a href="#services" onclick="go('services', event)">Services</a>
+        <a href="#about" onclick="go('about', event)">About Us</a>
+        <a href="#contact" onclick="go('contact', event)">Contact Us</a>
+      </div>
+
+      <div class="footer-col">
+        <h3>Contact Us</h3>
+        <a href="tel:+919714819110"><i class="fas fa-phone-alt"></i> +91 9714819110</a>
+        <a href="mailto:patelavi057@gmail.com"><i class="fas fa-envelope"></i> patelavi057@gmail.com</a>
+        <p><i class="fas fa-globe"></i> patelwebdevelopment.com</p>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      © 2026 patelwebdevelopment.com | Patel Avi | All Rights Reserved.
+    </div>
+  </footer>
+
+  <a class="wa" href="https://wa.me/919714819110" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+
+  <script>
+    function toggleNav() {
+      document.getElementById('nav').classList.toggle('open');
+    }
+    function go(id, e) {
+      if (e) e.preventDefault();
+      document.querySelectorAll('section.page').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('nav a').forEach(a => a.classList.remove('active'));
+      const sec = document.getElementById(id);
+      const link = document.getElementById('l-' + id);
+      if (sec) sec.classList.add('active');
+      if (link) link.classList.add('active');
+      document.getElementById('nav').classList.remove('open');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+    function sendWA(e) {
+      e.preventDefault();
+      const n = encodeURIComponent(document.getElementById('cname').value.trim());
+      const p = encodeURIComponent(document.getElementById('cphone').value.trim());
+      const email = encodeURIComponent(document.getElementById('cemail').value.trim());
+      const service = encodeURIComponent(document.getElementById('cservice').value);
+      const m = encodeURIComponent(document.getElementById('cmsg').value.trim() || 'None');
+      const text = `New Inquiry - patelwebdevelopment.com%0AName: ${n}%0APhone: ${p}%0AGmail: ${email}%0AService: ${service}%0ADetails: ${m}`;
+      window.open(`https://wa.me/919714819110?text=${text}`, '_blank', 'noopener,noreferrer');
+    }
+
+    const canvas = document.getElementById('codeCanvas');
+    const heroBox = document.querySelector('.hero-box');
+    const ctx = canvas && canvas.getContext ? canvas.getContext('2d') : null;
+    const glyphs = '01<>/{}[]();=+-*html css js'.split('');
+    const size = 14;
+    let cols = 0, drops = [];
+
+    function initCanvas() {
+      if (!canvas || !ctx || !heroBox) return;
+      canvas.width = heroBox.clientWidth || 1000;
+      canvas.height = heroBox.clientHeight || 420;
+      cols = Math.max(1, Math.floor(canvas.width / size));
+      drops = Array(cols).fill(1);
+    }
+    initCanvas();
+    window.addEventListener('resize', initCanvas);
+
+    setInterval(() => {
+      if (!ctx || !canvas) return;
+      ctx.fillStyle = 'rgba(11, 17, 32, 0.14)';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.fillStyle = '#38bdf8';
+      ctx.font = size + 'px monospace';
+      for (let i = 0; i < drops.length; i++) {
+        ctx.fillText(glyphs[Math.floor(Math.random() * glyphs.length)], i * size, drops[i] * size);
+        if (drops[i] * size > canvas.height && Math.random() > 0.975) drops[i] = 0;
+        drops[i]++;
+      }
+    }, 55);
+  </script>
+</body>
+</html>
