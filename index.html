@@ -198,16 +198,29 @@
     .footer-col a:hover { color: var(--neon); padding-left: 4px; }
     .footer-col i { color: var(--neon); width: 20px; }
 
-    .social-links { display: flex; gap: 12px; margin-top: 14px; }
-    .social-links a {
-      width: 40px; height: 40px; border-radius: 50%; padding: 0;
+    /* Instagram Icon + Direct WhatsApp Pill Button (Matching Reference) */
+    .social-links { display: flex; align-items: center; gap: 12px; margin-top: 14px; flex-wrap: wrap; }
+    .social-links a.ig-btn {
+      width: 48px; height: 48px; border-radius: 14px; padding: 0;
       display: inline-flex; align-items: center; justify-content: center;
-      background: rgba(255, 255, 255, 0.12); border: 1px solid rgba(255, 255, 255, 0.25);
-      color: #ffffff; font-size: 1rem; transition: all 0.25s;
+      background: linear-gradient(135deg, #0ea5e9, #38bdf8);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      box-shadow: 0 0 18px rgba(56, 189, 248, 0.45);
+      color: #ffffff; font-size: 1.35rem; transition: all 0.25s;
     }
-    .social-links a i { color: #ffffff; width: auto; }
-    .social-links a:hover { background: var(--neon); color: #0f172a; border-color: var(--neon); transform: translateY(-3px); padding-left: 0; }
-    .social-links a:hover i { color: #0f172a; }
+    .social-links a.ig-btn i { color: #ffffff; width: auto; }
+    .social-links a.ig-btn:hover { transform: translateY(-3px); box-shadow: 0 0 24px rgba(56, 189, 248, 0.7); padding-left: 0; }
+
+    .social-links a.wa-pill {
+      height: 48px; padding: 0 22px; border-radius: 14px;
+      display: inline-flex; align-items: center; gap: 10px;
+      background: linear-gradient(135deg, #0ea5e9, #38bdf8);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      box-shadow: 0 0 18px rgba(56, 189, 248, 0.45);
+      color: #ffffff; font-size: 1rem; font-weight: 600; transition: all 0.25s;
+    }
+    .social-links a.wa-pill i { color: #ffffff; width: auto; font-size: 1.25rem; }
+    .social-links a.wa-pill:hover { transform: translateY(-3px); box-shadow: 0 0 24px rgba(56, 189, 248, 0.7); padding-left: 22px; }
 
     .footer-bottom {
       text-align: center; padding-top: 18px; border-top: 1px solid rgba(255, 255, 255, 0.15);
@@ -430,7 +443,7 @@
           <p><i class="fas fa-phone-alt"></i> <a href="tel:+919714819110">+91 9714819110</a></p>
           <p><i class="fas fa-envelope"></i> <a href="mailto:patelavi057@gmail.com">patelavi057@gmail.com</a></p>
           <p><i class="fas fa-globe"></i> patelwebdevelopment.com</p>
-          <p style="margin-top: 20px; font-size: 0.9rem;">Connect with us on social media using the links in the blue footer below on any page.</p>
+          <p style="margin-top: 20px; font-size: 0.9rem;">Connect with us on Instagram or send a direct WhatsApp inquiry using the buttons in the blue footer below on any page.</p>
         </div>
 
         <form class="box" onsubmit="sendWA(event)">
@@ -473,8 +486,8 @@
         <p><strong>Patel Avi</strong></p>
         <p>Digital Web Solution — Web Development, E-Commerce, SEO, Hosting & Meta Ads.</p>
         <div class="social-links">
-          <a href="https://www.facebook.com/profile.php?id=61590506276969&locale=hi_IN" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
-          <a href="https://www.instagram.com/patel_web_development/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+          <a href="https://www.instagram.com/patel_web_development/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="ig-btn"><i class="fab fa-instagram"></i></a>
+          <a href="https://wa.me/919714819110?text=Hello%20Patel%20Web%20Development%2C%20I%20would%20like%20to%20make%20an%20inquiry." target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" class="wa-pill"><i class="fab fa-whatsapp"></i> WhatsApp</a>
         </div>
       </div>
 
