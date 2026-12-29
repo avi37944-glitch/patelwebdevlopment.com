@@ -3,13 +3,15 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>patelwebdevelopment.com</title>
+  <title>patelwebdevelopment.com | Digital Web Solution</title>
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
   <style>
     :root {
       --primary: #0284c7;
       --primary-dark: #0369a1;
+      --footer-bg: #0f2c59;
+      --footer-accent: #0284c7;
       --bg: #ffffff;
       --surface: #f8fafc;
       --text: #0f172a;
@@ -22,149 +24,194 @@
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Poppins', sans-serif; }
     body { background: var(--bg); color: var(--text); min-height: 100vh; display: flex; flex-direction: column; overflow-x: hidden; }
 
+    /* Header */
     header {
       position: sticky; top: 0; z-index: 1000;
       display: flex; justify-content: space-between; align-items: center;
       padding: 14px 6%; background: rgba(255, 255, 255, 0.96);
       border-bottom: 1px solid var(--border); backdrop-filter: blur(8px);
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
     }
     .logo { color: var(--text); text-decoration: none; font-weight: 700; font-size: clamp(1rem, 2.2vw, 1.25rem); }
     .logo span { color: var(--primary); }
 
-    nav { display: flex; gap: 22px; }
-    nav a { color: var(--muted); text-decoration: none; font-weight: 500; font-size: 0.95rem; cursor: pointer; }
+    nav { display: flex; gap: 24px; }
+    nav a {
+      color: var(--muted); text-decoration: none; font-weight: 500; font-size: 0.95rem;
+      cursor: pointer; position: relative; transition: color 0.25s;
+    }
+    nav a::after {
+      content: ''; position: absolute; left: 0; bottom: -4px; width: 0; height: 2px;
+      background: var(--primary); transition: width 0.25s;
+    }
     nav a.active, nav a:hover { color: var(--primary); }
+    nav a.active::after, nav a:hover::after { width: 100%; }
 
     .menu-btn { display: none; background: none; border: none; color: var(--text); font-size: 1.4rem; cursor: pointer; }
 
+    /* Pages & Animations */
     main { flex: 1; }
-    section.page { display: none; padding: 48px 6% 56px; }
+    section.page { display: none; padding: 48px 6% 64px; animation: fadeUp 0.45s ease; }
     section.page.active { display: block; }
 
-    /* Hero section ONLY gets coding background */
-    #home.page.active { padding: 36px 6% 48px; }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(16px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Hero */
+    #home.page.active { padding: 36px 6% 64px; }
     .hero-box {
-      position: relative;
-      max-width: 1120px;
-      margin: 0 auto;
-      min-height: 430px;
-      border-radius: 20px;
-      overflow: hidden;
-      background: var(--hero-bg);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      padding: 56px 28px;
-      box-shadow: 0 14px 36px rgba(15, 23, 42, 0.14);
+      position: relative; max-width: 1120px; margin: 0 auto; min-height: 450px;
+      border-radius: 20px; overflow: hidden; background: var(--hero-bg);
+      display: flex; align-items: center; justify-content: center; text-align: center;
+      padding: 60px 28px; box-shadow: 0 16px 40px rgba(15, 23, 42, 0.16);
     }
     #codeCanvas { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0.35; z-index: 1; }
-    .hero-overlay { position: relative; z-index: 2; max-width: 720px; }
+    .hero-overlay { position: relative; z-index: 2; max-width: 760px; }
+    .hero-badge {
+      display: inline-block; padding: 6px 14px; border-radius: 999px;
+      background: rgba(56, 189, 248, 0.15); border: 1px solid rgba(56, 189, 248, 0.4);
+      color: var(--neon); font-size: 0.85rem; font-weight: 500; margin-bottom: 16px;
+    }
     .hero-overlay h1 {
-      font-size: clamp(1.75rem, 4vw, 2.75rem);
-      line-height: 1.22;
-      color: #ffffff;
-      margin-bottom: 14px;
+      font-size: clamp(1.85rem, 4.2vw, 2.85rem); line-height: 1.22; color: #ffffff; margin-bottom: 14px;
     }
     .hero-overlay h1 span { color: var(--neon); }
-    .hero-overlay p { color: #cbd5e1; font-size: clamp(0.95rem, 1.6vw, 1.08rem); margin-bottom: 24px; line-height: 1.65; }
+    .hero-overlay p { color: #cbd5e1; font-size: clamp(0.95rem, 1.6vw, 1.08rem); margin-bottom: 26px; line-height: 1.7; }
 
     .btns { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
     .btn {
-      padding: 11px 24px; border-radius: 10px; border: none; cursor: pointer; font-weight: 600; font-size: 0.94rem;
-      background: var(--primary); color: #ffffff; text-decoration: none; transition: 0.2s;
+      padding: 12px 26px; border-radius: 10px; border: none; cursor: pointer; font-weight: 600; font-size: 0.94rem;
+      background: var(--primary); color: #ffffff; text-decoration: none; transition: all 0.25s;
     }
-    .btn:hover { background: var(--primary-dark); }
+    .btn:hover { background: var(--primary-dark); transform: translateY(-2px); box-shadow: 0 8px 20px rgba(2, 132, 199, 0.25); }
     .btn-light { background: rgba(255, 255, 255, 0.12); color: #ffffff; border: 1px solid rgba(255, 255, 255, 0.35); }
-    .btn-light:hover { background: rgba(255, 255, 255, 0.2); }
+    .btn-light:hover { background: rgba(255, 255, 255, 0.22); }
 
-    .home-strip {
-      max-width: 1120px;
-      margin: 28px auto 0;
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-      gap: 16px;
+    /* Stats Bar */
+    .stats-bar {
+      max-width: 1120px; margin: 36px auto 0;
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 16px; text-align: center;
     }
-    .mini-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 20px;
+    .stat-box {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 14px; padding: 22px 16px; transition: transform 0.25s;
     }
-    .mini-card h3 { font-size: 1.05rem; margin-bottom: 6px; color: var(--text); }
-    .mini-card p { font-size: 0.9rem; color: var(--muted); line-height: 1.55; }
+    .stat-box:hover { transform: translateY(-3px); border-color: var(--primary); }
+    .stat-box h3 { font-size: 1.8rem; color: var(--primary); margin-bottom: 4px; }
+    .stat-box p { font-size: 0.9rem; color: var(--muted); }
 
-    h2.title { text-align: center; font-size: clamp(1.5rem, 3vw, 2.05rem); margin-bottom: 28px; color: var(--text); }
+    /* Sections */
+    .section-block { max-width: 1120px; margin: 56px auto 0; }
+    h2.title { text-align: center; font-size: clamp(1.55rem, 3vw, 2.1rem); margin-bottom: 10px; color: var(--text); }
     h2.title span { color: var(--primary); }
+    p.subtitle { text-align: center; color: var(--muted); max-width: 680px; margin: 0 auto 32px; font-size: 0.96rem; line-height: 1.6; }
 
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; max-width: 1120px; margin: 0 auto; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 22px; max-width: 1120px; margin: 0 auto; }
     .card {
       background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
-      padding: 24px 20px; text-align: left; transition: 0.25s;
+      padding: 28px 22px; text-align: left; transition: all 0.28s;
     }
-    .card:hover { border-color: var(--primary); transform: translateY(-3px); }
-    .card i { font-size: 1.6rem; color: var(--primary); margin-bottom: 12px; }
-    .card h3 { font-size: 1.12rem; margin-bottom: 8px; color: var(--text); }
-    .card p { color: var(--muted); font-size: 0.92rem; line-height: 1.6; }
+    .card:hover { border-color: var(--primary); transform: translateY(-5px); box-shadow: 0 12px 26px rgba(15, 23, 42, 0.08); }
+    .card i { font-size: 1.75rem; color: var(--primary); margin-bottom: 14px; }
+    .card h3 { font-size: 1.15rem; margin-bottom: 10px; color: var(--text); }
+    .card p { color: var(--muted); font-size: 0.92rem; line-height: 1.65; margin-bottom: 12px; }
+    .card ul { list-style: none; padding-left: 0; }
+    .card ul li { font-size: 0.87rem; color: var(--muted); margin-bottom: 6px; padding-left: 18px; position: relative; }
+    .card ul li::before { content: '✓'; color: var(--primary); position: absolute; left: 0; font-weight: 700; }
+
+    .home-strip {
+      max-width: 1120px; margin: 32px auto 0;
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px;
+    }
+    .mini-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 22px;
+      transition: transform 0.25s;
+    }
+    .mini-card:hover { transform: translateY(-3px); border-color: var(--primary); }
+    .mini-card h3 { font-size: 1.06rem; margin-bottom: 8px; color: var(--text); }
+    .mini-card p { font-size: 0.9rem; color: var(--muted); line-height: 1.6; }
 
     .box {
-      max-width: 1020px; margin: 0 auto; background: var(--surface);
-      border: 1px solid var(--border); border-radius: 16px; padding: 28px; line-height: 1.75;
+      max-width: 1040px; margin: 0 auto 28px; background: var(--surface);
+      border: 1px solid var(--border); border-radius: 16px; padding: 30px; line-height: 1.75;
     }
     .process-grid {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
-      gap: 14px; margin-top: 22px;
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 16px; margin-top: 22px;
     }
     .step {
-      background: #ffffff; border: 1px solid var(--border); border-radius: 12px; padding: 16px;
+      background: #ffffff; border: 1px solid var(--border); border-radius: 12px; padding: 18px;
+      transition: transform 0.25s;
     }
+    .step:hover { transform: translateY(-3px); border-color: var(--primary); }
     .step .num {
       display: inline-block; font-size: 0.8rem; font-weight: 700; color: var(--primary);
-      background: #e0f2fe; padding: 3px 9px; border-radius: 999px; margin-bottom: 8px;
+      background: #e0f2fe; padding: 3px 10px; border-radius: 999px; margin-bottom: 8px;
     }
-    .step h4 { font-size: 1rem; color: var(--text); margin-bottom: 5px; }
-    .step p { font-size: 0.88rem; color: var(--muted); line-height: 1.5; }
+    .step h4 { font-size: 1.02rem; color: var(--text); margin-bottom: 6px; }
+    .step p { font-size: 0.88rem; color: var(--muted); line-height: 1.55; }
 
-    .contact-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 24px; max-width: 1020px; margin: 0 auto; }
+    /* Contact */
+    .contact-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; max-width: 1040px; margin: 0 auto; }
     .contact-grid label { display: block; margin-bottom: 5px; font-size: 0.88rem; font-weight: 500; color: var(--text); }
     .contact-grid input, .contact-grid select, .contact-grid textarea {
       width: 100%; padding: 11px 13px; margin-bottom: 13px; border-radius: 9px;
       border: 1px solid #cbd5e1; background: #ffffff; color: var(--text); font-size: 0.92rem; outline: none;
     }
     .contact-grid input:focus, .contact-grid select:focus, .contact-grid textarea:focus { border-color: var(--primary); }
-    .contact-info p { margin-bottom: 12px; color: var(--muted); }
+    .contact-info p { margin-bottom: 14px; color: var(--muted); font-size: 0.95rem; }
+    .contact-info i { color: var(--primary); width: 22px; }
     .contact-info a { color: var(--text); text-decoration: none; font-weight: 500; }
     .contact-info a:hover { color: var(--primary); }
 
+    /* Floating WhatsApp */
     .wa {
       position: fixed; right: 20px; bottom: 20px; z-index: 1001;
-      width: 52px; height: 52px; border-radius: 50%; background: #22c55e; color: #ffffff;
-      display: flex; align-items: center; justify-content: center; font-size: 1.65rem; text-decoration: none;
-      box-shadow: 0 8px 20px rgba(34, 197, 94, 0.35);
+      width: 54px; height: 54px; border-radius: 50%; background: #22c55e; color: #ffffff;
+      display: flex; align-items: center; justify-content: center; font-size: 1.7rem; text-decoration: none;
+      box-shadow: 0 8px 20px rgba(34, 197, 94, 0.35); transition: transform 0.25s;
     }
+    .wa:hover { transform: scale(1.08); }
 
+    /* Blue Strip Footer (Visible on ALL Multi-Pages) */
     footer {
-      background: var(--surface);
-      border-top: 1px solid var(--border);
-      padding: 36px 6% 18px;
-      color: var(--muted);
+      background: linear-gradient(135deg, var(--footer-bg) 0%, #0b3b75 100%);
+      color: #e2e8f0;
+      border-top: 5px solid var(--footer-accent);
+      padding: 46px 6% 20px;
+      margin-top: auto;
     }
     .footer-grid {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 24px; max-width: 1120px; margin: 0 auto 22px;
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 28px; max-width: 1120px; margin: 0 auto 28px;
     }
-    .footer-col h3 { color: var(--text); font-size: 1.02rem; margin-bottom: 10px; }
-    .footer-col p, .footer-col a { color: var(--muted); text-decoration: none; font-size: 0.9rem; line-height: 1.8; display: block; }
-    .footer-col a:hover { color: var(--primary); }
-    .social-links { display: flex; gap: 10px; margin-top: 10px; }
+    .footer-col h3 { color: #ffffff; font-size: 1.08rem; margin-bottom: 12px; position: relative; padding-bottom: 8px; }
+    .footer-col h3::after {
+      content: ''; position: absolute; left: 0; bottom: 0; width: 38px; height: 3px; background: var(--neon); border-radius: 2px;
+    }
+    .footer-col p, .footer-col a {
+      color: #cbd5e1; text-decoration: none; font-size: 0.92rem; line-height: 1.9; display: block; transition: 0.2s;
+    }
+    .footer-col a:hover { color: var(--neon); padding-left: 4px; }
+    .footer-col i { color: var(--neon); width: 20px; }
+
+    .social-links { display: flex; gap: 12px; margin-top: 14px; }
     .social-links a {
-      width: 36px; height: 36px; border-radius: 50%;
+      width: 40px; height: 40px; border-radius: 50%; padding: 0;
       display: inline-flex; align-items: center; justify-content: center;
-      background: #ffffff; border: 1px solid var(--border); color: var(--text); font-size: 0.95rem;
+      background: rgba(255, 255, 255, 0.12); border: 1px solid rgba(255, 255, 255, 0.25);
+      color: #ffffff; font-size: 1rem; transition: all 0.25s;
     }
-    .social-links a:hover { background: var(--primary); color: #ffffff; border-color: var(--primary); }
+    .social-links a i { color: #ffffff; width: auto; }
+    .social-links a:hover { background: var(--neon); color: #0f172a; border-color: var(--neon); transform: translateY(-3px); padding-left: 0; }
+    .social-links a:hover i { color: #0f172a; }
+
     .footer-bottom {
-      text-align: center; padding-top: 14px; border-top: 1px solid var(--border); font-size: 0.86rem;
+      text-align: center; padding-top: 18px; border-top: 1px solid rgba(255, 255, 255, 0.15);
+      font-size: 0.88rem; color: #cbd5e1;
     }
 
     @media (max-width: 768px) {
@@ -172,7 +219,7 @@
       nav {
         display: none; position: fixed; top: 58px; left: 0; right: 0;
         flex-direction: column; gap: 14px; padding: 18px 6%; background: #ffffff;
-        border-bottom: 1px solid var(--border);
+        border-bottom: 1px solid var(--border); box-shadow: 0 8px 20px rgba(15, 23, 42, 0.08);
       }
       nav.open { display: flex; }
       .hero-box { min-height: 360px; padding: 42px 20px; }
@@ -192,12 +239,14 @@
   </header>
 
   <main>
+    <!-- HOME PAGE -->
     <section id="home" class="page active">
       <div class="hero-box">
         <canvas id="codeCanvas"></canvas>
         <div class="hero-overlay">
+          <div class="hero-badge">Digital Web Solution • Complete Web & Marketing</div>
           <h1>Welcome to <span>Patel Web Development</span></h1>
-          <p>Clean, modern websites, e-commerce stores, SEO, hosting & domain, and Meta Ads tailored to bring real inquiries.</p>
+          <p>We design clean, modern, and high-converting websites, e-commerce stores, SEO setups, hosting & domain solutions, and targeted Meta Ads tailored to bring real business inquiries.</p>
           <div class="btns">
             <button class="btn" onclick="go('services')">Explore Services</button>
             <button class="btn btn-light" onclick="go('contact')">Start Inquiry</button>
@@ -205,80 +254,187 @@
         </div>
       </div>
 
+      <div class="stats-bar">
+        <div class="stat-box"><h3>100%</h3><p>Mobile Responsive Design</p></div>
+        <div class="stat-box"><h3>Fast</h3><p>Optimized Load Speed</p></div>
+        <div class="stat-box"><h3>SEO</h3><p>Search Engine Ready</p></div>
+        <div class="stat-box"><h3>24/7</h3><p>Direct WhatsApp Support</p></div>
+      </div>
+
       <div class="home-strip">
         <div class="mini-card">
           <h3>Normal, Clean Layout</h3>
-          <p>Balanced spacing and readable typography on desktop and mobile.</p>
+          <p>Balanced spacing, smooth animations, and readable typography on desktop, tablet, and mobile devices.</p>
         </div>
         <div class="mini-card">
           <h3>Clear Process</h3>
-          <p>Requirement call, clarification, build, review, and launch.</p>
+          <p>Requirement call, scope clarification, custom design & development, testing, review, and smooth launch.</p>
         </div>
         <div class="mini-card">
           <h3>Direct WhatsApp Leads</h3>
-          <p>Selected service details go straight to +91 9714819110.</p>
+          <p>Every inquiry and selected service detail goes straight to <strong>+91 9714819110</strong> for quick response.</p>
+        </div>
+      </div>
+
+      <div class="section-block">
+        <h2 class="title">Why Choose <span>patelwebdevelopment.com</span>?</h2>
+        <p class="subtitle">Practical, transparent, and result-oriented digital services built for growing businesses.</p>
+        <div class="grid">
+          <div class="card">
+            <i class="fas fa-bolt"></i>
+            <h3>High Performance</h3>
+            <p>Clean code structure without heavy clutter so your website opens quickly for every visitor.</p>
+          </div>
+          <div class="card">
+            <i class="fas fa-shield-alt"></i>
+            <h3>Reliable & Secure</h3>
+            <p>Proper SSL integration, secure contact forms, and dependable domain/hosting guidance.</p>
+          </div>
+          <div class="card">
+            <i class="fas fa-chart-line"></i>
+            <h3>Growth Focused</h3>
+            <p>Built with clear Call-To-Action buttons, SEO basics, and social media readiness to generate leads.</p>
+          </div>
         </div>
       </div>
     </section>
 
+    <!-- SERVICES PAGE -->
     <section id="services" class="page">
       <h2 class="title">Our <span>Services</span></h2>
+      <p class="subtitle">End-to-end web development and digital marketing services designed to grow your online presence.</p>
       <div class="grid">
-        <div class="card"><i class="fas fa-shopping-cart"></i><h3>E-Commerce Website</h3><p>Online store setup with cart, checkout flow, product catalog, and mobile responsiveness.</p></div>
-        <div class="card"><i class="fas fa-bullhorn"></i><h3>Digital Marketing</h3><p>Consistent social media presence, campaigns, and inquiry-focused messaging.</p></div>
-        <div class="card"><i class="fab fa-meta"></i><h3>Meta Ads</h3><p>Targeted Facebook and Instagram ad campaigns designed for business leads.</p></div>
-        <div class="card"><i class="fas fa-code"></i><h3>Build Website</h3><p>Custom business, service, and portfolio websites with fast load times.</p></div>
-        <div class="card"><i class="fas fa-search-dollar"></i><h3>SEO</h3><p>On-page structure, metadata, speed checks, and local search readiness.</p></div>
-        <div class="card"><i class="fas fa-server"></i><h3>Hosting & Domain</h3><p>Domain connection, SSL setup, deployment, and reliable ongoing support.</p></div>
+        <div class="card">
+          <i class="fas fa-shopping-cart"></i>
+          <h3>E-Commerce Website</h3>
+          <p>Complete online store setup designed to turn visitors into paying customers seamlessly.</p>
+          <ul>
+            <li>Product catalog & categories</li>
+            <li>Shopping cart & checkout flow</li>
+            <li>Mobile-friendly storefront</li>
+          </ul>
+        </div>
+        <div class="card">
+          <i class="fas fa-bullhorn"></i>
+          <h3>Digital Marketing</h3>
+          <p>Consistent social media presence, campaign planning, and inquiry-focused messaging.</p>
+          <ul>
+            <li>Brand visibility strategy</li>
+            <li>Audience targeting & reach</li>
+            <li>Lead generation focus</li>
+          </ul>
+        </div>
+        <div class="card">
+          <i class="fab fa-meta"></i>
+          <h3>Meta Ads</h3>
+          <p>Targeted Facebook and Instagram ad campaigns optimized for quality business inquiries.</p>
+          <ul>
+            <li>Custom audience setup</li>
+            <li>Ad creative & copy direction</li>
+            <li>Direct WhatsApp/Form leads</li>
+          </ul>
+        </div>
+        <div class="card">
+          <i class="fas fa-code"></i>
+          <h3>Build Website</h3>
+          <p>Custom business, service, and portfolio websites crafted for clarity and speed.</p>
+          <ul>
+            <li>Multi-page responsive layout</li>
+            <li>Modern animations & UI</li>
+            <li>Contact & WhatsApp integration</li>
+          </ul>
+        </div>
+        <div class="card">
+          <i class="fas fa-search-dollar"></i>
+          <h3>SEO</h3>
+          <p>Search engine optimization essentials to help customers find your business online.</p>
+          <ul>
+            <li>On-page structure & meta tags</li>
+            <li>Speed & mobile checks</li>
+            <li>Local search readiness</li>
+          </ul>
+        </div>
+        <div class="card">
+          <i class="fas fa-server"></i>
+          <h3>Hosting & Domain</h3>
+          <p>Smooth technical setup so your website stays live, fast, and secure around the clock.</p>
+          <ul>
+            <li>Domain connection & DNS</li>
+            <li>SSL certificate setup</li>
+            <li>Deployment & ongoing support</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="box" style="margin-top: 38px; text-align: center;">
+        <h3 style="margin-bottom: 10px; color: var(--text);">Need a Custom Package?</h3>
+        <p style="color: var(--muted); margin-bottom: 18px;">Tell us what service you need and get a clear plan directly on WhatsApp.</p>
+        <button class="btn" onclick="go('contact')">Request a Quote</button>
       </div>
     </section>
 
+    <!-- ABOUT PAGE -->
     <section id="about" class="page">
       <h2 class="title">About <span>patelwebdevelopment.com</span></h2>
+      <p class="subtitle">Dedicated web development and digital solutions led by Patel Avi.</p>
+
       <div class="box">
         <p>
-          <strong>patelwebdevelopment.com</strong> (by <strong>Patel Avi</strong>) focuses on practical, reliable web development and digital growth without unnecessary complexity. Every project starts with understanding your business goals clearly before writing production code.
+          <strong>patelwebdevelopment.com</strong> (<strong>Digital Web Solution</strong>) by <strong>Patel Avi</strong> focuses on practical, reliable web development and digital growth without unnecessary complexity. Every project starts with understanding your business goals, target audience, and required features clearly before writing production code.
+        </p>
+        <p style="margin-top: 14px;">
+          Whether you are launching a brand-new business website, setting up an online e-commerce store, improving search visibility through SEO, or running targeted Meta Ads, we keep the workflow transparent and focused on results.
         </p>
 
-        <h3 style="margin-top: 22px; font-size: 1.12rem; color: var(--text);">How We Work</h3>
+        <h3 style="margin-top: 26px; font-size: 1.15rem; color: var(--text);">How We Work</h3>
         <div class="process-grid">
           <div class="step">
             <span class="num">Step 1</span>
             <h4>Meeting & Brief</h4>
-            <p>Quick call or chat to understand your business, audience, and target service.</p>
+            <p>Quick call or WhatsApp chat to understand your business, audience, and target service.</p>
           </div>
           <div class="step">
             <span class="num">Step 2</span>
             <h4>Clarification</h4>
-            <p>Confirming pages, features, timeline, and scope so there are no surprises.</p>
+            <p>Confirming pages, features, timeline, and scope clearly so there are no surprises.</p>
           </div>
           <div class="step">
             <span class="num">Step 3</span>
             <h4>Design & Build</h4>
-            <p>Developing responsive UI, inquiry forms, SEO basics, and integrations.</p>
+            <p>Developing responsive UI, smooth animations, inquiry forms, SEO basics, and integrations.</p>
           </div>
           <div class="step">
             <span class="num">Step 4</span>
             <h4>Launch & Support</h4>
-            <p>Domain/hosting setup, testing across devices, and post-launch assistance.</p>
+            <p>Domain/hosting setup, testing across devices, and dedicated post-launch assistance.</p>
           </div>
         </div>
       </div>
+
+      <div class="box">
+        <h3 style="margin-bottom: 12px; font-size: 1.15rem; color: var(--text);">Our Commitment</h3>
+        <p>
+          We believe a good website should look professional, load quickly, and make it easy for customers to contact you. Every page we build includes clean navigation, clear service details, and a consistent footer with direct contact and social links so your visitors can always reach you.
+        </p>
+      </div>
     </section>
 
+    <!-- CONTACT PAGE -->
     <section id="contact" class="page">
       <h2 class="title">Contact <span>Us</span></h2>
+      <p class="subtitle">Reach out directly by phone, email, or WhatsApp — or send your project details using the form below.</p>
       <div class="contact-grid">
         <div class="box contact-info">
-          <h3 style="margin-bottom: 14px; font-size: 1.12rem; color: var(--text);">Direct Details</h3>
+          <h3 style="margin-bottom: 16px; font-size: 1.15rem; color: var(--text);">Direct Details</h3>
           <p><i class="fas fa-user"></i> <strong>Patel Avi</strong></p>
           <p><i class="fas fa-phone-alt"></i> <a href="tel:+919714819110">+91 9714819110</a></p>
           <p><i class="fas fa-envelope"></i> <a href="mailto:patelavi057@gmail.com">patelavi057@gmail.com</a></p>
           <p><i class="fas fa-globe"></i> patelwebdevelopment.com</p>
+          <p style="margin-top: 20px; font-size: 0.9rem;">Connect with us on social media using the links in the blue footer below on any page.</p>
         </div>
 
         <form class="box" onsubmit="sendWA(event)">
-          <h3 style="margin-bottom: 14px; font-size: 1.12rem; color: var(--text);">Inquiry Form</h3>
+          <h3 style="margin-bottom: 14px; font-size: 1.15rem; color: var(--text);">Inquiry Form</h3>
 
           <label for="cname">Name</label>
           <input id="cname" type="text" placeholder="Enter your name" required />
@@ -309,29 +465,30 @@
     </section>
   </main>
 
+  <!-- COMMON BLUE FOOTER FOR ALL MULTI-PAGES -->
   <footer>
     <div class="footer-grid">
       <div class="footer-col">
         <h3>patelwebdevelopment.com</h3>
         <p><strong>Patel Avi</strong></p>
-        <p>Web Development, E-Commerce, SEO, Hosting & Meta Ads.</p>
+        <p>Digital Web Solution — Web Development, E-Commerce, SEO, Hosting & Meta Ads.</p>
         <div class="social-links">
-          <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
-          <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
-          <a href="https://twitter.com" target="_blank" rel="noopener noreferrer" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+          <a href="https://www.facebook.com/profile.php?id=61590506276969&locale=hi_IN" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+          <a href="https://www.instagram.com/patel_web_development/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
         </div>
       </div>
 
       <div class="footer-col">
         <h3>Quick Links</h3>
-        <a href="#home" onclick="go('home', event)">Home</a>
-        <a href="#services" onclick="go('services', event)">Services</a>
-        <a href="#about" onclick="go('about', event)">About Us</a>
-        <a href="#contact" onclick="go('contact', event)">Contact Us</a>
+        <a href="#home" onclick="go('home', event)"><i class="fas fa-chevron-right"></i> Home</a>
+        <a href="#services" onclick="go('services', event)"><i class="fas fa-chevron-right"></i> Services</a>
+        <a href="#about" onclick="go('about', event)"><i class="fas fa-chevron-right"></i> About Us</a>
+        <a href="#contact" onclick="go('contact', event)"><i class="fas fa-chevron-right"></i> Contact Us</a>
       </div>
 
       <div class="footer-col">
-        <h3>Contact Us</h3>
+        <h3>Contact Details</h3>
+        <p><i class="fas fa-user"></i> <strong>Patel Avi</strong></p>
         <a href="tel:+919714819110"><i class="fas fa-phone-alt"></i> +91 9714819110</a>
         <a href="mailto:patelavi057@gmail.com"><i class="fas fa-envelope"></i> patelavi057@gmail.com</a>
         <p><i class="fas fa-globe"></i> patelwebdevelopment.com</p>
